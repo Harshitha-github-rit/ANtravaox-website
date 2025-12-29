@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers – Antravox Solutions</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <div class="logo-icon"> <img src="{{ url_for('static', filename='Antravox1.jpg') }}" alt="Company Logo" class="logo-img"> </div> 
+    <div class="logo-text">
+      <h1>Antravox Solutions Private Limited</h1>
+      <p>IVR · SIP · VOIP · MESSAGING </p>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <a href="{{ url_for('home') }}#home">Home</a>
+    <a href="{{ url_for('home') }}#industries">Industries</a>
+    <a href="{{ url_for('home') }}#products">Products</a>
+    <a href="{{ url_for('careers') }}">Careers</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('get_started') }}" class="get-started-btn">Get Started</a>
+  </nav>
+</header>
+
+<!-- TOP BANNER -->
+<section class="careers-banner">
+  <h2>Join Our Team at Antravox Solutions</h2>
+  <p>Build the future of intelligent IVR, SIP, VoIP & communication platforms.</p>
+</section>
+
+<!-- CAREERS CONTENT -->
+<section class="careers-container">
+
+  <!-- DEVELOPER -->
+  <div class="career-box">
+    <h3>1. Developer Roles</h3>
+    <h4>Required Skills:</h4>
+    <ul>
+      <li>Strong programming knowledge (Java / Python / Node / React)</li>
+      <li>API integration skills</li>
+      <li>Database concepts (MySQL / MongoDB)</li>
+      <li>Knowledge of VoIP, SIP, or IVR is an advantage</li>
+    </ul>
+
+    <h4>Eligibility:</h4>
+    <p>B.Tech / B.E / MCA / M.Tech — Computer Science related branches</p>
+
+    <button class="apply-btn" onclick="applyJob('Developer')">
+      Apply Now
+    </button>
+  </div>
+
+  <!-- MARKETING -->
+  <div class="career-box">
+    <h3>2. Marketing (MBA)</h3>
+    <h4>Eligibility:</h4>
+    <p>MBA in Marketing or Business Management</p>
+
+    <button class="apply-btn" onclick="applyJob('Marketing')">
+      Apply Now
+    </button>
+  </div>
+
+  <!-- INTERNSHIP -->
+  <div class="career-box">
+    <h3>3. Internships</h3>
+    <h4>Eligibility:</h4>
+    <p>B.Tech / B.E / MCA / M.Tech / M.Sc — CS related branches</p>
+    <p>Final-year students with strong fundamentals preferred.</p>
+
+    <button class="apply-btn" onclick="applyJob('Internship')">
+      Apply Now
+    </button>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-bottom">
+    © 2025 Antravox Solutions | All Rights Reserved.
+  </div>
+</footer>
+
+<!-- ✅ APPLY BUTTON SCRIPT -->
+<script>
+function applyJob(role) {
+  window.location.href = "{{ url_for('apply') }}?role=" + encodeURIComponent(role);
+}
+</script>
+
+</body>
+</html>
